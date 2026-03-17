@@ -1,198 +1,132 @@
-# URL Shortener Service
+🔗 URL Shortener Service
 
-A scalable backend service that converts long URLs into short, shareable links.
-The service also tracks link usage, supports custom short URLs, and allows expiration of links.
+A lightweight and efficient backend service to shorten long URLs and track their usage.
+Built using Java, Spring Boot, and H2, this project focuses on simplicity, performance, and clean backend design.
 
-This project demonstrates backend engineering concepts such as REST API design, layered architecture, database persistence, and containerization using Docker.
+📌 About the Project
 
----
+This project started as an attempt to understand how services like Bitly work under the hood.
+Instead of just shortening links, I wanted to build something that also handles expiry, analytics, and clean redirection logic.
 
-## Features
+The result is a small but complete backend system that:
 
-* Shorten long URLs into compact links
-* Redirect users to the original URL
-* Custom short URLs
-* URL expiration support
-* Click analytics (total clicks and last accessed time)
-* Docker containerization
-* RESTful API architecture
+Generates short URLs
 
----
+Redirects users efficiently
 
-## Tech Stack
+Tracks usage data
 
-* Java 17
-* Spring Boot
-* Spring Web
-* Spring Data JPA
-* H2 Database
-* Maven
-* Docker
+Handles link expiration
 
----
+⚙️ Tech Stack
 
-## Project Architecture
+Language: Java 17
 
-The application follows a layered architecture:
+Framework: Spring Boot
 
-Client → Controller → Service → Repository → Database
+Database: H2 (in-memory)
 
-**Controller Layer**
-Handles incoming HTTP requests.
+ORM: Spring Data JPA
 
-**Service Layer**
-Contains business logic for generating short URLs, handling expiry checks, and analytics updates.
+Build Tool: Maven
 
-**Repository Layer**
-Handles database interactions using Spring Data JPA.
+Containerization: Docker
 
-**Database**
-Stores original URLs, short codes, and analytics information.
+🧩 How It Works
 
----
+At a high level, the system follows a simple flow:
 
-## Database Schema
+User submits a long URL
 
-| Field        | Description                           |
-| ------------ | ------------------------------------- |
-| id           | Primary key                           |
-| originalUrl  | Long URL provided by the user         |
-| shortCode    | Generated short identifier            |
-| createdAt    | URL creation timestamp                |
-| expiryDate   | Optional expiration timestamp         |
-| clickCount   | Number of times the link was accessed |
-| lastAccessed | Timestamp of last access              |
+System generates a unique short code
 
----
+Short URL is stored in the database
 
-## API Endpoints
+On access:
 
-### Create Short URL
+System checks expiry
 
-POST `/api/shorten`
+Updates analytics
 
-Request body:
+Redirects to original URL
 
-```json
-{
-  "originalUrl": "https://google.com",
-  "customCode": "google",
-  "expiryHours": 24
-}
-```
+The application follows a clean layered structure:
 
-Response:
+Controller → Service → Repository → Database
 
-```json
-{
-  "shortUrl": "http://localhost:8080/api/google"
-}
-```
+🚀 Features
+🔗 URL Shortening
 
----
+Generate short, unique links
 
-### Redirect to Original URL
+Support for custom short codes
 
-GET `/api/{shortCode}`
+⏳ Expiry Handling
 
-Example:
+Configure expiration time for links
 
-```
-http://localhost:8080/api/google
-```
+Automatically block expired URLs
 
-Redirects to the original URL.
+📊 Analytics Tracking
 
----
+Track:
 
-### Get Analytics
+Total clicks
 
-GET `/api/analytics/{shortCode}`
+Last accessed timestamp
 
-Example response:
+Dedicated API to fetch analytics
 
-```json
-{
-  "clickCount": 10,
-  "lastAccessed": "2026-03-16T12:30:00"
-}
-```
+🔁 Redirection Logic
 
----
+Fast and reliable redirect flow
 
-## Running the Project
+Atomic updates to ensure data consistency
 
-### Run Locally
+🔗 Sample APIs
+POST /api/shorten
+GET  /{shortCode}
+GET  /api/analytics/{shortCode}
+🏗️ Design Decisions
 
-1. Clone the repository
+Used H2 database for quick setup and testing
 
-```
+Kept schema simple but flexible for scaling
+
+Designed APIs following REST principles
+
+Ensured separation of concerns for maintainability
+
+📦 How to Run
+
+Clone the repository
+
 git clone https://github.com/your-username/url-shortener.git
-```
 
-2. Build the project
+Navigate to project folder
 
-```
-./mvnw clean package
-```
+cd url-shortener
 
-3. Run the application
+Run the application
 
-```
-java -jar target/url-shortener.jar
-```
+mvn spring-boot:run
 
-Server will start at:
+Access H2 console (optional)
 
-```
-http://localhost:8080
-```
+http://localhost:8080/h2-console
+📈 Future Improvements
 
----
+Move to production DB (MySQL / PostgreSQL)
 
-## Running with Docker
+Add caching layer (Redis) for faster redirects
 
-Build the Docker image
+Implement rate limiting
 
-```
-docker build -t url-shortener .
-```
+Add authentication (JWT)
 
-Run the container
+Generate QR codes for short URLs
 
-```
-docker run -p 8080:8080 url-shortener
-```
-
----
-
-## Example Workflow
-
-1. Send a POST request to `/api/shorten` with a long URL
-2. The service generates a unique short code
-3. The URL is stored in the database
-4. When a user visits the short URL, the service:
-
-   * retrieves the original URL
-   * checks expiration
-   * updates analytics
-   * redirects the user
-
----
-
-## Future Improvements
-
-* Redis caching for faster redirects
-* Rate limiting for abuse prevention
-* User authentication
-* URL metadata preview
-* Distributed analytics processing
-
----
-
-## Author
+👨‍💻 Author
 
 Aniket Deo Pandey
-
 Backend Java Developer
-3+ years experience with Java and Spring Boot
